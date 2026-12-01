@@ -39,7 +39,7 @@ This script always installs whatever release is currently published as "latest."
 ## Choose a download
 
 - **Windows:** download `ReLink-Setup-….exe` from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest). Setup asks for administrator approval and installs the app and any needed virtual-controller components. **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown - this is expected, not a sign something's wrong.
-- **Linux:** download `ReLink-Linux-….AppImage`. The app needs permission to create a virtual controller through `/dev/uinput`. If it reports that device as denied, add this udev rule (as root, then unplug/replug or log out and back in) rather than running the app as root to work around it:
+- **Linux:** download `ReLink-Linux-….AppImage`. The app needs permission to create a virtual controller through `/dev/uinput`. If it reports `/dev/uinput` as denied, add this udev rule (as root, then unplug/replug or log out and back in) rather than running the app as root to work around it:
 
   ```
   echo 'KERNEL=="uinput", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/71-relink-uinput.rules
