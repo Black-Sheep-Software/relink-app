@@ -2,11 +2,11 @@
 
 ReLink connects a Stadia Controller, using its original Wi-Fi firmware, to a Raspberry Pi receiver, which sends controller input (and your game's audio, to the controller's headset) to a paired Windows or Linux computer. This guide covers setting up a receiver, installing a client, and pairing a controller.
 
-This is early access software, not a finished consumer product. Core functionality - pairing, controller input, headset audio, and the signed update pipeline - has been verified end to end on real hardware, but see [Known limitations](#known-limitations) below before you start.
+This is v1.2, ReLink's first public release - not a finished consumer product. Core functionality - pairing, controller input, headset audio, and the signed update pipeline - has been verified end to end on real hardware, but see [Known limitations](#known-limitations) below before you start.
 
 ## What you need
 
-- **A Stadia Controller already running its Wi-Fi-capable firmware** (internally called "Gotham" - the confirmed-working production builds are `269117`, `282115` and `316382`; your dashboard shows the exact build once a controller's connected). This is **not** the Bluetooth-only firmware most retail units originally shipped on. Converting a controller from Bluetooth to Wi-Fi firmware isn't something ReLink can do for you yet - see the [Roadmap](#roadmap) below.
+- **A Stadia Controller already running its original Wi-Fi-capable firmware** (internally called "Gotham" - the confirmed-working production builds are `269117`, `282115` and `316382`; your dashboard shows the exact build once a controller's connected). This is **not** the Bluetooth firmware many controllers were converted to when Google shut down Stadia. Converting a controller back from Bluetooth to Wi-Fi firmware isn't something ReLink can do for you yet - see the [Roadmap](#roadmap) below.
 - A Raspberry Pi to act as the receiver, running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Raspberry Pi 3 B+; any Pi meeting that requirement should work. Wired Ethernet is recommended for the Pi's own network connection.
 - A Windows or Linux computer on the same local network as the Pi.
 - A current release from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest).
@@ -77,7 +77,7 @@ Restarting or updating the Pi briefly interrupts controller input; reconnection 
 
 ## Roadmap
 
-- A tool to convert a Stadia Controller from its original Bluetooth firmware to the Wi-Fi-capable firmware ReLink needs. Not available yet.
+- A tool to convert a Stadia Controller back from the Bluetooth firmware many were converted to after Stadia shut down, to the Wi-Fi-capable firmware ReLink needs. Not available yet.
 - Windows code signing.
 - Windows controller-to-PC microphone support (already working on Linux).
 - Resolving the headset-audio dropout and reconnect-delay issues above.

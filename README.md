@@ -5,7 +5,7 @@
 
 **Your controller has more games to play.**
 
-[![Project status: early access](https://img.shields.io/badge/status-early%20access-087d74)](https://www.relink-app.co.uk/#status)
+[![Project status: v1.2 - first release](https://img.shields.io/badge/status-v1.2%20first%20release-087d74)](https://www.relink-app.co.uk/#status)
 [![Linux: working](https://img.shields.io/badge/Linux-working-101827)](https://www.relink-app.co.uk/#status)
 [![Windows: working](https://img.shields.io/badge/Windows-working-101827)](https://www.relink-app.co.uk/#status)
 
@@ -27,11 +27,11 @@ Run this on a blank Raspberry Pi (64-bit Raspberry Pi OS). It fetches and verifi
 
 | | |
 |---|---|
-| **Controller** | A Stadia Controller on its Wi-Fi-capable firmware ("Gotham" - production builds `269117`, `282115` and `316382` are confirmed working). **Not** the Bluetooth-only firmware most retail units originally shipped on - converting one isn't supported yet (see [Roadmap](#roadmap)). |
+| **Controller** | A Stadia Controller on its original Wi-Fi-capable firmware ("Gotham" - production builds `269117`, `282115` and `316382` are confirmed working). **Not** the Bluetooth firmware many controllers were converted to when Google shut down Stadia - converting back to Wi-Fi firmware isn't supported yet (see [Roadmap](#roadmap)). |
 | **Receiver** | A Raspberry Pi running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Pi 3 B+; any Pi meeting that should work. Wired Ethernet recommended for the Pi's own network link. |
 | **Client** | A Windows or Linux PC on the same local network as the Pi. |
 
-## Early access
+## v1.2 - our first public release
 
 ReLink is still being built and tested; it is not a finished general release. Core functionality has been verified end to end on real hardware, including a from-scratch receiver setup.
 
@@ -46,7 +46,7 @@ See [Getting started](GETTING_STARTED.md) for the complete setup walkthrough and
 
 ## Roadmap
 
-- A tool to convert a Stadia Controller from its original Bluetooth firmware to the Wi-Fi-capable firmware ReLink needs. Not available yet - today, ReLink requires a controller that's already running it.
+- A tool to convert a Stadia Controller back from the Bluetooth firmware many were converted to after Stadia shut down, to the Wi-Fi-capable firmware ReLink needs. Not available yet - today, ReLink requires a controller that's already running it.
 - Windows code signing.
 - Windows controller-to-PC microphone support (already working on Linux).
 - Resolving the known headset-audio dropout and reconnect-delay issues above.
