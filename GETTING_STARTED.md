@@ -1,23 +1,48 @@
-# ReLink development preview
+# Getting started with ReLink
 
-The current preview connects Stadia Controllers using their original Wi-Fi firmware to a ReLink receiver on a Raspberry Pi, which sends controller input to paired Windows or Linux computers. This is early test software, not a finished consumer installation. A complete, supported Pi setup package and guide are still being developed; the client downloads alone do not create a receiver.
+ReLink connects a Stadia Controller, using its original Wi-Fi firmware, to a Raspberry Pi receiver, which sends controller input (and your game's audio, to the controller's headset) to a paired Windows or Linux computer. This guide covers setting up a receiver, installing a client, and pairing a controller.
+
+This is early access software, not a finished consumer product. Core functionality - pairing, controller input, headset audio, and the signed update pipeline - has been verified end to end on real hardware, but see [Known limitations](#known-limitations) below before you start.
 
 ## What you need
 
-- A Stadia Controller running its original Wi-Fi firmware and a compatible, already configured ReLink Pi receiver with its controller network running.
-- A Windows or Linux computer that can reach the receiver's management dashboard on the local network. Multiple controllers can be connected at once and assigned to separate computers through the dashboard; see [Pair and assign a controller](#pair-and-assign-a-controller) below.
-- A current development preview from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest). Check the release notes for the exact build and known limitations.
+- A Stadia Controller running its original Wi-Fi firmware (not the Bluetooth firmware - the two are different modes, and converting between them is not something this guide covers or guarantees is reversible).
+- A Raspberry Pi to act as the receiver. Any Pi capable of running 64-bit Raspberry Pi OS (Debian 13 "trixie") should work; wired Ethernet is recommended for the Pi's own network connection.
+- A Windows or Linux computer on the same local network as the Pi.
+- A current release from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest).
 
-The Bluetooth firmware is a different controller mode; the Wi-Fi receiver requires the original Wi-Fi firmware. Do not assume firmware conversion or recovery is reversible. Keep the Pi dashboard on a trusted local network and protect its sign-in and pairing codes.
+Keep the Pi dashboard on a trusted local network, and protect its sign-in password and pairing codes the same way you'd protect any admin credential.
+
+## Set up your Pi receiver
+
+If you already have a configured ReLink Pi, skip to [Choose a download](#choose-a-download).
+
+Flash Raspberry Pi OS (64-bit, Debian 13 "trixie") onto your Pi the normal way (e.g. with Raspberry Pi Imager), boot it, and make sure it can reach the internet. Then, over SSH or a local terminal, run:
+
+```sh
+curl -fsSL https://www.relink-app.co.uk/get-relink.sh | sudo sh
+```
+
+Read the script before you run it - that's good practice for any `curl | sh` installer, this one included. It downloads the current ReLink Pi installer bundle, checks it against its own checksum manifest, and runs the real installer.
+
+What to expect:
+
+- System packages get installed and both radios get unblocked.
+- The latest signed ReLink release is downloaded and verified.
+- Partway through, you'll be asked to **choose a password for the Pi dashboard** - type it directly into the terminal; it's never taken as a command-line argument or logged.
+- When it finishes, it prints the dashboard's address (`https://<your-pi's-ip>:8766`) and the name of the Wi-Fi network your controller will join (`ReLink-Controller` by default).
+
+Open that dashboard address in a browser, accept the certificate warning (it's self-signed - that's expected on a local network), and sign in with the password you just chose.
+
+This script always installs whatever release is currently published as "latest." Once set up, the Pi checks for new releases on its own and can apply them from the dashboard's Updates page - doing so does not wipe your configuration (pairing, controller names, hotspot credentials); only the receiver code itself is replaced, and the previous version is kept for rollback.
 
 ## Choose a download
 
-- **Windows first installation:** choose the file named `ReLink-Setup-…exe`. Setup asks for administrator approval and installs the app and any needed virtual-controller components. This is an unsigned development build, so Windows may identify the publisher as unknown.
-- **Linux:** choose `ReLink-Linux-….AppImage`. The preview requires permission to create a virtual controller through `/dev/uinput`; how to configure that permission depends on the distribution. Do not run the app as root to work around input permissions. AppImage and desktop integration can vary between distributions.
-- **Existing clients:** use **Connection options → Check for updates** while connected to the Pi. The Windows update uses the app-only package and has been tested. The Linux update button is present but its complete update-and-restart flow still needs a real-world test.
-- **Pi source archive, Windows app-only update, manifest and signature:** these are update-system assets, not stand-alone setup packages. The Pi stages signed updates and makes matching client updates available after successful activation.
+- **Windows:** download `ReLink-Setup-….exe` from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest). Setup asks for administrator approval and installs the app and any needed virtual-controller components. **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown - this is expected, not a sign something's wrong.
+- **Linux:** download `ReLink-Linux-….AppImage`. The app needs permission to create a virtual controller through `/dev/uinput`; how to grant that depends on your distribution. Don't run it as root to work around a permissions problem.
+- **Already have a client installed?** Use **Connection options → Check for updates** while connected to the Pi. The Windows update flow (in-app button through to restart) has been tested end to end; the Linux update button's full flow hasn't been verified in real use yet, even though the update mechanism itself has.
 
-For example, to start the Linux AppImage from a terminal after downloading it, replace `ReLink-Linux-….AppImage` below with the actual downloaded filename:
+To start the Linux AppImage from a terminal (replace the filename with whatever you actually downloaded):
 
 ```sh
 cd ~/Downloads
@@ -25,24 +50,24 @@ chmod +x ./ReLink-Linux-….AppImage
 ./ReLink-Linux-….AppImage --appimage-extract-and-run
 ```
 
-This runs the preview; it does not install or configure the Pi receiver. The extraction option avoids depending on AppImage FUSE support. Desktop integration and automatic startup are not established for every distribution.
+The extraction option avoids depending on AppImage FUSE support. Desktop menu integration and automatic startup aren't established for every distribution yet.
 
 ## Pair and assign a controller
 
-1. Open the Pi's authenticated dashboard and create a pairing code under **Computers**. Treat the code as a secret.
-2. Open ReLink on the computer and enter the pairing code. Keep the client running while playing.
-3. Connect the controller to the receiver using the dashboard's **Setup** view. Give the controller and the computer meaningful names so you can tell them apart later.
-4. If more than one controller is connected, use **Computers → Controller assignments** on the Pi dashboard to choose which computer each controller sends input to. This has been tested with two controllers connected to the same Pi and routed to two separate computers.
-5. Check the client and a game or controller tester for input. The client may show the receiver as connected while waiting for a controller assigned to that computer.
+1. Open the Pi's dashboard and create a pairing code under **Computers**. Treat the code as a secret.
+2. Open ReLink on your computer and enter the pairing code. Keep the client running while playing.
+3. Connect the controller to the receiver using the dashboard's **Setup** view: turn the controller off, hold Y and press the Stadia button until its light blinks orange, then scan for it and send the network details.
+4. If you have more than one controller, use **Computers → Controller assignments** to choose which computer each one sends input to. This has been tested with two controllers routed to two separate computers.
+5. Check the client, and a game or controller tester, for input. The client may show the receiver as connected while it's waiting for a controller actually assigned to that computer.
 
-Restarting or updating the Pi can briefly interrupt controller input, and reconnection is occasionally slower than expected. Battery reporting is controller-driven and may take a few minutes to arrive after connecting.
+Restarting or updating the Pi briefly interrupts controller input; reconnection is occasionally slower than expected (see [Known limitations](#known-limitations)). Battery reporting is controller-driven and can take a few minutes to arrive after connecting.
 
 ## Known limitations
 
-- **Microphone (controller to PC) is not available.** A driver-based version works end to end against a real controller's own microphone, but shipping it would currently require enabling Windows test-signing on your own PC, which we don't think is reasonable to ask. A simpler, driver-free fallback exists but has a content bug that isn't fixed yet. Neither is in the current clients.
-- **Headset audio (PC to controller) works, but not perfectly.** PC game audio reaching the controller's headset has been confirmed on real hardware on both Windows and Linux. It can still occasionally cut out during a play session, or take noticeably longer than expected to resume after the controller reconnects. Both are known, unresolved issues we're actively working on.
-- **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup. This is expected for the current preview.
-- **The Linux update button's full update-and-restart flow hasn't been verified end to end** in real use, even though the underlying update mechanism has been tested.
+- **Microphone (controller to PC) is not available.** A driver-based version works end to end against a real controller's own microphone, but shipping it would currently require enabling Windows test-signing on your own PC, which isn't reasonable to ask. A simpler, driver-free fallback exists but has an unfixed content bug. Neither is in the current clients.
+- **Headset audio (PC to controller) works, but not perfectly.** Confirmed on real hardware on both Windows and Linux. It can still occasionally cut out during a play session (root cause still open on Linux), or take longer than expected to resume after the controller reconnects (Windows, not yet investigated). Both are known, unresolved issues.
+- **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
+- **The Linux update button's full update-and-restart flow hasn't been verified end to end** in real use, even though the underlying update mechanism has been tested and proven to preserve configuration.
 - Interrupted installs, power loss during an update, and using an administrator account different from the signed-in Windows user are all untested recovery scenarios.
 
 ## Help improve ReLink
