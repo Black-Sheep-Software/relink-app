@@ -39,7 +39,12 @@ This script always installs whatever release is currently published as "latest."
 ## Choose a download
 
 - **Windows:** download `ReLink-Setup-….exe` from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest). Setup asks for administrator approval and installs the app and any needed virtual-controller components. **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown - this is expected, not a sign something's wrong.
-- **Linux:** download `ReLink-Linux-….AppImage`. The app needs permission to create a virtual controller through `/dev/uinput`; how to grant that depends on your distribution. Don't run it as root to work around a permissions problem.
+- **Linux:** download `ReLink-Linux-….AppImage`. The app needs permission to create a virtual controller through `/dev/uinput`. If it reports that device as denied, add this udev rule (as root, then unplug/replug or log out and back in) rather than running the app as root to work around it:
+
+  ```
+  echo 'KERNEL=="uinput", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/71-relink-uinput.rules
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+  ```
 - **Already have a client installed?** Use **Connection options → Check for updates** while connected to the Pi. The Windows update flow (in-app button through to restart) has been tested end to end; the Linux update button's full flow hasn't been verified in real use yet, even though the update mechanism itself has.
 
 To start the Linux AppImage from a terminal (replace the filename with whatever you actually downloaded):
