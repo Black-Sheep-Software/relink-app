@@ -64,7 +64,7 @@ Restarting or updating the Pi briefly interrupts controller input; reconnection 
 
 ## Known limitations
 
-- **Microphone (controller to PC) is not available.** A driver-based version works end to end against a real controller's own microphone, but shipping it would currently require enabling Windows test-signing on your own PC, which isn't reasonable to ask. A simpler, driver-free fallback exists but has an unfixed content bug. Neither is in the current clients.
+- **Microphone (controller to PC) works on Linux**, relaying the controller's own mic to your PC. **Not yet available on Windows:** a driver-based version works end to end against a real controller's own microphone, but shipping it would currently require enabling Windows test-signing on your own PC, which isn't reasonable to ask. A simpler, driver-free fallback exists but has an unfixed content bug. Neither is in the current Windows client.
 - **Headset audio (PC to controller) works, but not perfectly.** Confirmed on real hardware on both Windows and Linux. It can still occasionally cut out during a play session (root cause still open on Linux), or take longer than expected to resume after the controller reconnects (Windows, not yet investigated). Both are known, unresolved issues.
 - **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
 - **The Linux update button's full update-and-restart flow hasn't been verified end to end** in real use, even though the underlying update mechanism has been tested and proven to preserve configuration.
@@ -74,7 +74,7 @@ Restarting or updating the Pi briefly interrupts controller input; reconnection 
 
 - A tool to convert a Stadia Controller from its original Bluetooth firmware to the Wi-Fi-capable firmware ReLink needs. Not available yet.
 - Windows code signing.
-- Controller-to-PC microphone support.
+- Windows controller-to-PC microphone support (already working on Linux).
 - Resolving the headset-audio dropout and reconnect-delay issues above.
 
 ## Help improve ReLink

@@ -38,7 +38,7 @@ ReLink is still being built and tested; it is not a finished general release. Co
 - **Native Wi-Fi:** real controller input and rumble work with a ReLink-controlled receiver. Multiple Wi-Fi controllers can be connected at once and assigned to separate computers through the receiver dashboard; reconnection after a restart or update is still occasionally slower than expected.
 - **Windows and Linux:** desktop companion apps connect to the Pi and provide connection, controller and battery status. Gameplay has been tested on both platforms; compatibility with all games and systems has not been established.
 - **Headset audio:** PC game audio to the controller's headset has been confirmed working on real hardware on both Windows and Linux. It can still occasionally cut out during play or take a while to resume after a controller reconnects; both are known, unresolved issues.
-- **Microphone:** controller-to-PC microphone support is not available in this release. A working version exists in development but needs either a driver-signing step that isn't reasonable to ask of ordinary users, or a content bug fixed in its simpler fallback; see [Getting started](GETTING_STARTED.md#known-limitations) for details.
+- **Microphone:** controller-to-PC microphone support works on Linux. It's not yet available on Windows - a working version exists in development but needs either a driver-signing step that isn't reasonable to ask of ordinary users, or a content bug fixed in its simpler fallback; see [Getting started](GETTING_STARTED.md#known-limitations) for details.
 - **Updates:** the Pi retrieves verified releases from GitHub, and paired clients can get updates from the Pi. Applying an update has been verified, on real hardware, not to disturb your pairing, controller names or hotspot credentials - only the receiver code itself changes, with the previous version kept for rollback. The Windows update flow has been tested end to end; the Linux update button's full flow still needs a real-world test.
 - **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
 
@@ -48,7 +48,7 @@ See [Getting started](GETTING_STARTED.md) for the complete setup walkthrough and
 
 - A tool to convert a Stadia Controller from its original Bluetooth firmware to the Wi-Fi-capable firmware ReLink needs. Not available yet - today, ReLink requires a controller that's already running it.
 - Windows code signing.
-- Controller-to-PC microphone support.
+- Windows controller-to-PC microphone support (already working on Linux).
 - Resolving the known headset-audio dropout and reconnect-delay issues above.
 
 ## Feedback and support
