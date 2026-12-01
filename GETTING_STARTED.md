@@ -6,8 +6,8 @@ This is early access software, not a finished consumer product. Core functionali
 
 ## What you need
 
-- A Stadia Controller running its original Wi-Fi firmware (not the Bluetooth firmware - the two are different modes, and converting between them is not something this guide covers or guarantees is reversible).
-- A Raspberry Pi to act as the receiver. Any Pi capable of running 64-bit Raspberry Pi OS (Debian 13 "trixie") should work; wired Ethernet is recommended for the Pi's own network connection.
+- **A Stadia Controller already running its Wi-Fi-capable firmware** (internally called "Gotham" - the confirmed-working production builds are `269117`, `282115` and `316382`; your dashboard shows the exact build once a controller's connected). This is **not** the Bluetooth-only firmware most retail units originally shipped on. Converting a controller from Bluetooth to Wi-Fi firmware isn't something ReLink can do for you yet - see the [Roadmap](#roadmap) below.
+- A Raspberry Pi to act as the receiver, running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Raspberry Pi 3 B+; any Pi meeting that requirement should work. Wired Ethernet is recommended for the Pi's own network connection.
 - A Windows or Linux computer on the same local network as the Pi.
 - A current release from the [releases page](https://github.com/Black-Sheep-Software/relink-app/releases/latest).
 
@@ -69,6 +69,13 @@ Restarting or updating the Pi briefly interrupts controller input; reconnection 
 - **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
 - **The Linux update button's full update-and-restart flow hasn't been verified end to end** in real use, even though the underlying update mechanism has been tested and proven to preserve configuration.
 - Interrupted installs, power loss during an update, and using an administrator account different from the signed-in Windows user are all untested recovery scenarios.
+
+## Roadmap
+
+- A tool to convert a Stadia Controller from its original Bluetooth firmware to the Wi-Fi-capable firmware ReLink needs. Not available yet.
+- Windows code signing.
+- Controller-to-PC microphone support.
+- Resolving the headset-audio dropout and reconnect-delay issues above.
 
 ## Help improve ReLink
 
