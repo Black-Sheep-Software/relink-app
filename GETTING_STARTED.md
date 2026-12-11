@@ -2,7 +2,7 @@
 
 ReLink connects a Stadia Controller, using its original Wi-Fi firmware, to a Raspberry Pi receiver, which sends controller input (and your game's audio, to the controller's headset) to a paired Windows or Linux computer. This guide covers setting up a receiver, installing a client, and pairing a controller.
 
-This is v1.2, ReLink's first public release - not a finished consumer product. Core functionality - pairing, controller input, headset audio, and the signed update pipeline - has been verified end to end on real hardware, but see [Known limitations](#known-limitations) below before you start.
+Core functionality - pairing, controller input, headset audio, controller mic, and the signed update pipeline - has been verified end to end on real hardware, but see [Known limitations](#known-limitations) below before you start.
 
 ## What you need
 
@@ -61,7 +61,7 @@ The extraction option avoids depending on AppImage FUSE support. Desktop menu in
 
 1. Open the Pi's dashboard and create a pairing code under **Computers**. Treat the code as a secret.
 2. Open ReLink on your computer and enter the pairing code. Keep the client running while playing.
-3. Connect the controller to the receiver using the dashboard's **Setup** view: turn the controller off, hold Y and press the Stadia button until its light blinks orange, then scan for it and send the network details.
+3. Connect the controller: turn it off, hold Y and press the Stadia button until its light blinks orange, then scan for it and send the network details - either from the app itself (**Add a controller**) or from the dashboard's **Setup** view.
 4. If you have more than one controller, use **Computers → Controller assignments** to choose which computer each one sends input to. This has been tested with two controllers routed to two separate computers.
 5. Check the client, and a game or controller tester, for input. The client may show the receiver as connected while it's waiting for a controller actually assigned to that computer.
 
@@ -69,18 +69,16 @@ Restarting or updating the Pi briefly interrupts controller input; reconnection 
 
 ## Known limitations
 
-- **Microphone (controller to PC) works on Linux**, relaying the controller's own mic to your PC. **Not yet available on Windows:** a driver-based version works end to end against a real controller's own microphone, but shipping it would currently require enabling Windows test-signing on your own PC, which isn't reasonable to ask. A simpler, driver-free fallback exists but has an unfixed content bug. Neither is in the current Windows client.
-- **Headset audio (PC to controller) works, but not perfectly.** Confirmed on real hardware on both Windows and Linux. It can still occasionally cut out during a play session (root cause still open on Linux), or take longer than expected to resume after the controller reconnects (Windows, not yet investigated). Both are known, unresolved issues.
+- **Microphone (controller to PC) now works on both Windows and Linux**, relaying the controller's own mic to your PC. On Windows this uses an automatic virtual-audio-cable detection method rather than a signed driver; a native driver-signed version exists but remains blocked on Microsoft's driver-signing requirements - not needed for mic relay to work today.
 - **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
-- **The Linux update button's full update-and-restart flow hasn't been verified end to end** in real use, even though the underlying update mechanism has been tested and proven to preserve configuration.
+- **The Linux update button's full update-and-restart flow has an automated end-to-end test now, but hasn't been exercised in everyday real-world use** yet, even though the underlying update mechanism has been tested and proven to preserve configuration.
 - Interrupted installs, power loss during an update, and using an administrator account different from the signed-in Windows user are all untested recovery scenarios.
 
 ## Roadmap
 
 - A tool to convert a Stadia Controller back from the Bluetooth firmware many were converted to after Stadia shut down, to the Wi-Fi-capable firmware ReLink needs. Not available yet.
 - Windows code signing.
-- Windows controller-to-PC microphone support (already working on Linux).
-- Resolving the headset-audio dropout and reconnect-delay issues above.
+- A native, driver-signed Windows microphone path (the current virtual-cable method already works).
 
 ## Help improve ReLink
 

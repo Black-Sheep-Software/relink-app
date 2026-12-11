@@ -5,7 +5,7 @@
 
 **Your controller has more games to play.**
 
-[![Project status: v1.2 - first release](https://img.shields.io/badge/status-v1.2%20first%20release-087d74)](https://www.relink-app.co.uk/#status)
+[![Project status: v1.3](https://img.shields.io/badge/status-v1.3-087d74)](https://www.relink-app.co.uk/#status)
 [![Linux: working](https://img.shields.io/badge/Linux-working-101827)](https://www.relink-app.co.uk/#status)
 [![Windows: working](https://img.shields.io/badge/Windows-working-101827)](https://www.relink-app.co.uk/#status)
 
@@ -31,15 +31,15 @@ Run this on a blank Raspberry Pi (64-bit Raspberry Pi OS). It fetches and verifi
 | **Receiver** | A Raspberry Pi running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Pi 3 B+; any Pi meeting that should work. Wired Ethernet recommended for the Pi's own network link. |
 | **Client** | A Windows or Linux PC on the same local network as the Pi. |
 
-## v1.2 - our first public release
+## v1.3
 
-ReLink is still being built and tested; it is not a finished general release. Core functionality has been verified end to end on real hardware, including a from-scratch receiver setup.
+Core functionality has been verified end to end on real hardware, including a from-scratch receiver setup.
 
 - **Native Wi-Fi:** real controller input and rumble work with a ReLink-controlled receiver. Multiple Wi-Fi controllers can be connected at once and assigned to separate computers through the receiver dashboard; reconnection after a restart or update is still occasionally slower than expected.
-- **Windows and Linux:** desktop companion apps connect to the Pi and provide connection, controller and battery status. Gameplay has been tested on both platforms; compatibility with all games and systems has not been established.
-- **Headset audio:** PC game audio to the controller's headset has been confirmed working on real hardware on both Windows and Linux. It can still occasionally cut out during play or take a while to resume after a controller reconnects; both are known, unresolved issues.
-- **Microphone:** controller-to-PC microphone support works on Linux. It's not yet available on Windows - a working version exists in development but needs either a driver-signing step that isn't reasonable to ask of ordinary users, or a content bug fixed in its simpler fallback; see [Getting started](GETTING_STARTED.md#known-limitations) for details.
-- **Updates:** the Pi retrieves verified releases from GitHub, and paired clients can get updates from the Pi. Applying an update has been verified, on real hardware, not to disturb your pairing, controller names or hotspot credentials - only the receiver code itself changes, with the previous version kept for rollback. The Windows update flow has been tested end to end; the Linux update button's full flow still needs a real-world test.
+- **Windows and Linux:** desktop companion apps connect to the Pi and provide connection, controller and battery status, an in-app controller setup wizard, and an in-game overlay triggered by the controller's Stadia button. Gameplay has been tested on both platforms; compatibility with all games and systems has not been established.
+- **Headset audio:** PC game audio to the controller's headset works on both Windows and Linux. The reconnect delay and occasional dropout reported previously are fixed.
+- **Microphone:** controller-to-PC microphone support now works on both Windows and Linux. Windows uses an automatic virtual-audio-cable detection method; a native driver-signed version remains blocked on Microsoft's driver-signing requirements, not needed for mic relay to work today.
+- **Updates:** the Pi retrieves verified releases from GitHub, and paired clients can get updates from the Pi. Applying an update has been verified, on real hardware, not to disturb your pairing, controller names or hotspot credentials - only the receiver code itself changes, with the previous version kept for rollback. The Windows update flow has been tested end to end; the Linux update button now has an automated end-to-end test but hasn't been exercised in everyday real-world use yet.
 - **Windows builds are not code-signed yet**, so Windows will show the publisher as unknown during setup.
 
 See [Getting started](GETTING_STARTED.md) for the complete setup walkthrough and current known limitations.
@@ -48,8 +48,7 @@ See [Getting started](GETTING_STARTED.md) for the complete setup walkthrough and
 
 - A tool to convert a Stadia Controller back from the Bluetooth firmware many were converted to after Stadia shut down, to the Wi-Fi-capable firmware ReLink needs. Not available yet - today, ReLink requires a controller that's already running it.
 - Windows code signing.
-- Windows controller-to-PC microphone support (already working on Linux).
-- Resolving the known headset-audio dropout and reconnect-delay issues above.
+- A native, driver-signed Windows microphone path (the current virtual-cable method already works).
 
 ## Feedback and support
 
