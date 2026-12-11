@@ -1,5 +1,35 @@
 const DOC_URL = "https://raw.githubusercontent.com/Black-Sheep-Software/relink-app/main/GETTING_STARTED.md";
 const container = document.getElementById("doc-content");
+const tocContainer = document.getElementById("doc-toc");
+
+function buildTableOfContents() {
+  const headings = container.querySelectorAll("h2");
+  if (headings.length < 2) {
+    tocContainer.hidden = true;
+    return;
+  }
+  const used = new Set();
+  const list = document.createElement("ol");
+  headings.forEach((heading) => {
+    let slug = heading.textContent
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-");
+    while (used.has(slug)) slug += "-x";
+    used.add(slug);
+    heading.id = slug;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${slug}`;
+    link.textContent = heading.textContent;
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+  tocContainer.innerHTML = "<p>On this page</p>";
+  tocContainer.appendChild(list);
+  tocContainer.hidden = false;
+}
 
 fetch(DOC_URL, { cache: "no-store" })
   .then((response) => {
@@ -12,6 +42,7 @@ fetch(DOC_URL, { cache: "no-store" })
     container.innerHTML = marked.parse(markdown);
     const heading = container.querySelector("h1");
     if (heading) document.title = `ReLink — ${heading.textContent}`;
+    buildTableOfContents();
   })
   .catch((error) => {
     container.innerHTML =

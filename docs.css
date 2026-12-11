@@ -2,6 +2,13 @@
 .docs-note{margin:0 0 40px;padding:16px 18px;border:1px solid var(--line);background:#e8f4ef;border-radius:9px;color:#526a63;font-size:13px;line-height:1.6}
 .docs-note a{font-weight:700;text-underline-offset:3px}
 .docs-loading,.docs-error{color:var(--muted);font-size:15px}
+.docs-toc{margin:0 0 40px;padding:18px 20px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.docs-toc p{margin:0 0 10px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.docs-toc ol{margin:0;padding-left:0;list-style:none;columns:2;column-gap:28px}
+.docs-toc li{margin:0 0 8px;break-inside:avoid}
+.docs-toc a{color:var(--ink);font-size:14px;text-decoration:none;text-underline-offset:3px}
+.docs-toc a:hover{color:var(--teal);text-decoration:underline}
+@media(max-width:650px){.docs-toc ol{columns:1}}
 #doc-content{line-height:1.75;font-size:16px;color:var(--ink)}
 #doc-content h1{font-size:clamp(34px,4.5vw,46px);letter-spacing:-.045em;margin:0 0 28px}
 #doc-content h2{font-size:26px;letter-spacing:-.03em;margin:48px 0 18px;padding-top:28px;border-top:1px solid var(--line)}

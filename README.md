@@ -49,6 +49,9 @@ See [Getting started](GETTING_STARTED.md) for the complete setup walkthrough and
 - A tool to convert a Stadia Controller back from the Bluetooth firmware many were converted to after Stadia shut down, to the Wi-Fi-capable firmware ReLink needs. Not available yet - today, ReLink requires a controller that's already running it.
 - Windows code signing.
 - A native, driver-signed Windows microphone path (the current virtual-cable method already works).
+- A notification when your controller is charging over USB.
+- Voice chat between players.
+- Network speed and traffic-shaping profiles.
 
 ## Feedback and support
 
