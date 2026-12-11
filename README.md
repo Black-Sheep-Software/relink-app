@@ -28,7 +28,7 @@ Run this on a blank Raspberry Pi (64-bit Raspberry Pi OS). It fetches and verifi
 | | |
 |---|---|
 | **Controller** | A Stadia Controller on its original Wi-Fi-capable firmware ("Gotham" - production builds `269117`, `282115` and `316382` are confirmed working). **Not** the Bluetooth firmware many controllers were converted to when Google shut down Stadia - converting back to Wi-Fi firmware isn't supported yet (see [Roadmap](#roadmap)). |
-| **Receiver** | A Raspberry Pi running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Pi 3 B+; any Pi meeting that should work. Wired Ethernet recommended for the Pi's own network link. |
+| **Receiver** | A Raspberry Pi running 64-bit Raspberry Pi OS (Debian 13 "trixie"). Tested on a Pi 3 B+; any Pi meeting that should work. Wired Ethernet recommended for the Pi's own network link. A Proxmox LXC container also works, confirmed on real hardware, for anyone who'd rather self-host that way - see [Getting started](GETTING_STARTED.md#advanced-running-the-receiver-somewhere-other-than-a-pi). |
 | **Client** | A Windows or Linux PC on the same local network as the Pi. |
 
 ## v1.3

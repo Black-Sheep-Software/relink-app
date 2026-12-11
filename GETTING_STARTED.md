@@ -67,6 +67,16 @@ The extraction option avoids depending on AppImage FUSE support. Desktop menu in
 
 Restarting or updating the Pi briefly interrupts controller input; reconnection is occasionally slower than expected (see [Known limitations](#known-limitations)). Battery reporting is controller-driven and can take a few minutes to arrive after connecting.
 
+## Advanced: running the receiver somewhere other than a Pi
+
+The receiver doesn't have to be a dedicated Raspberry Pi - running it inside
+a Proxmox LXC container is confirmed working too, for anyone who'd rather
+use existing virtualization infrastructure than a separate device. There
+isn't a one-command installer for this yet like `get-relink.sh` above, so
+it's a more manual setup. If you'd like to try it, open an
+[issue](https://github.com/Black-Sheep-Software/relink-app/issues) and
+we're happy to help.
+
 ## Known limitations
 
 - **Microphone (controller to PC) now works on both Windows and Linux**, relaying the controller's own mic to your PC. On Windows this uses an automatic virtual-audio-cable detection method rather than a signed driver; a native driver-signed version exists but remains blocked on Microsoft's driver-signing requirements - not needed for mic relay to work today.
